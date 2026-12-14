@@ -18,7 +18,7 @@ The objective of this research project is to investigate whether **Structured Kn
 
 ## 2. The Hidden Matrix of Integer Multiplication
 
-Consider two small prime numbers for illustration:
+Consider two small prime numbers:
 
 $$p=431,\qquad q=73$$
 
@@ -131,4 +131,4 @@ The objective is to investigate the observability of this intrinsic structure th
 
 This project does not assume that such a structure is accessible through learning, nor does it claim to have solved RSA factorization. It provides a framework for investigating the question experimentally.
 
-Both primes, all six matrix elements, the four anti-diagonal sums and the final product of 31463 are mathematically correct and consistent with the RSA illustration.
+Both primes, all six matrix elements, the four anti-diagonal sums and the final product of 31463 are mathematically correct.
