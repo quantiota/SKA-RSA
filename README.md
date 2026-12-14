@@ -1,2 +1,108 @@
+I would start the README with the mathematical foundations, clearly separating established results from the SKA research objective. The implementation can be introduced later.
+
 # SKA-RSA
-Structural Knowledge Discovery in the Hidden Rank-One Matrix of RSA
+
+**Structural Knowledge Discovery in the Hidden Rank-One Matrix of RSA**
+
+## 1. Introduction
+
+RSA cryptography relies on the computational difficulty of recovering two large prime numbers, p and q, from their product:
+
+**N = pq**
+
+However, integer multiplication can also be represented as the projection of a highly structured two-dimensional matrix onto a one-dimensional sequence of digits.
+
+This matrix is not arbitrary. Its mathematical structure is entirely determined by the two original prime numbers.
+
+The objective of this research project is to investigate whether **Structured Knowledge Accumulation (SKA)** can reveal information about this intrinsic structure by learning the resulting sequence of digits.
+
+## 2. The Hidden Matrix of Integer Multiplication
+
+Let **p** and **q** be the decimal digit vectors of two integers.
+
+Their outer product defines a matrix:
+
+**M = p qᵀ**
+
+Each element of the matrix is defined by:
+
+**Mᵢⱼ = pᵢqⱼ**
+
+For example, consider two small prime numbers:
+
+**p = 23, q = 47**
+
+| × | 4  | 7  |
+| - | -- | -- |
+| 2 | 8  | 14 |
+| 3 | 12 | 21 |
+
+The resulting matrix has several fundamental properties:
+
+- Its rank is one.
+- Its rows and columns are proportional.
+- All its 2 × 2 minors vanish.
+- Its elements are products of decimal digits.
+
+The structure of the matrix exists independently of any learning process.
+
+## 3. From Two Dimensions to One Dimension
+
+The multiplication of two integers can be decomposed into three mathematical operations:
+
+1. **Outer product:** construction of the rank-one matrix.
+2. **Discrete convolution:** summation of its anti-diagonals.
+3. **Decimal normalization:** propagation of decimal carries.
+
+For the previous example, the anti-diagonal summation produces:
+
+**S = (8, 26, 21)**
+
+The decimal projection gives:
+
+**N = 8 × 100 + 26 × 10 + 21 = 1081**
+
+The explicit two-dimensional structure is transformed into a one-dimensional sequence of digits.
+
+## 4. Recovering the Original Integers
+
+When the greatest common divisor (GCD) of each generating digit vector is one, both original integers can be recovered directly from the complete matrix through row and column GCDs.
+
+For prime numbers greater than nine, this condition is automatically satisfied.
+
+Furthermore, the fundamental theorem of arithmetic guarantees the uniqueness of prime factorization.
+
+Consequently, for standard two-prime RSA, once the order of the primes and the numerical base are fixed, the corresponding hidden matrix is unique.
+
+This uniqueness does not imply that reconstructing the matrix from its decimal projection is computationally easy.
+
+## 5. The SKA Research Perspective
+
+The previous mathematical results are well established.
+
+The research question introduced by SKA is different:
+
+**Can learning a one-dimensional sequence of digits reveal information about the underlying mathematical structure from which it originates?**
+
+SKA provides a framework for investigating the intrinsic structure of sequential data at different orders.
+
+| Learning order | Decimal configurations |
+| -------------- | ---------------------- |
+| First order    | 10                     |
+| Second order   | 100                    |
+| Third order    | 1,000                  |
+| Fourth order   | 10,000                 |
+
+Higher-order learning extends the investigation beyond individual digits to their sequential relationships.
+
+## 6. Research Objective
+
+Unlike many real-world learning problems, integer multiplication provides an underlying mathematical structure that is precisely defined.
+
+Controlled experiments with synthetic integers and known generating factors provide a mathematical ground truth against which learning results can be evaluated.
+
+The objective is to investigate the observability of this intrinsic structure through SKA.
+
+This project does not assume that such a structure is accessible through learning, nor does it claim to have solved RSA factorization. It provides a framework for investigating the question experimentally.
+
+The three illustrations can be inserted into Sections 2, 3 and 4. Together, they establish the mathematical motivation for the project before introducing SKA itself.
