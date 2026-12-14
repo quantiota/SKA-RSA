@@ -1,5 +1,3 @@
-I would start the README with the mathematical foundations, clearly separating established results from the SKA research objective. The implementation can be introduced later.
-
 # SKA-RSA
 
 **Structural Knowledge Discovery in the Hidden Rank-One Matrix of RSA**
