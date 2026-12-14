@@ -102,25 +102,25 @@ Consequently, for standard two-prime RSA, once the order of the primes and the n
 
 This uniqueness does not imply that reconstructing the matrix from its decimal projection is computationally easy.
 
-## 5. The SKA Research Perspective
+Section 5 should be replaced with the following:
 
-The previous mathematical results are well established.
+## 5. Higher-Order Learning with SKA
 
-The research question introduced by SKA is different:
+Structured Knowledge Accumulation (SKA) allows learning to be performed at successive orders.
 
-**Can learning a one-dimensional sequence of digits reveal information about the underlying mathematical structure from which it originates?**
+- **First-order learning:** learning the original sequence of digits.
+- **Second-order learning:** learning the output of the first-order learning process.
+- **Third-order learning:** learning the output of the second-order learning process.
 
-SKA provides a framework for investigating the intrinsic structure of sequential data at different orders.
+The knowledge accumulated at each order becomes the input of the next learning process.
 
-| Learning order | Decimal configurations |
-| -------------- | ---------------------- |
-| First order    | 10                     |
-| Second order   | 100                    |
-| Third order    | 1,000                  |
-| Fourth order   | 10,000                 |
+Higher-order learning is therefore not based on grouping successive digits or computing higher-order statistics. It is a succession of learning processes.
 
-Higher-order learning extends the investigation beyond individual digits to their sequential relationships.
+The research question is whether successive orders of learning can reveal the intrinsic mathematical structure underlying the observable sequence of digits.
 
+The existence of the hidden rank-one matrix is mathematically established. Its observability through successive orders of SKA learning remains an open research question.
+
+Clarify the order notationDefine each learning outputSeparate claim from hypothesis
 ## 6. Research Objective
 
 Unlike many real-world learning problems, integer multiplication provides an underlying mathematical structure that is precisely defined.
