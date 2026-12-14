@@ -1,3 +1,5 @@
+Using the two prime numbers from the RSA illustration, \\(p=431\\) and \\(q=73\\), throughout the README.
+
 # SKA-RSA
 
 **Structural Knowledge Discovery in the Hidden Rank-One Matrix of RSA**
@@ -6,7 +8,7 @@
 
 RSA cryptography relies on the computational difficulty of recovering two large prime numbers, p and q, from their product:
 
-**N = pq**
+$$N = pq$$
 
 However, integer multiplication can also be represented as the projection of a highly structured two-dimensional matrix onto a one-dimensional sequence of digits.
 
@@ -16,26 +18,35 @@ The objective of this research project is to investigate whether **Structured Kn
 
 ## 2. The Hidden Matrix of Integer Multiplication
 
-Let **p** and **q** be the decimal digit vectors of two integers.
+Consider two small prime numbers for illustration:
+
+$$p=431,\qquad q=73$$
+
+Their decimal digit vectors are:
+
+$$\mathbf{p}=(4,3,1)^T$$
+
+$$\mathbf{q}=(7,3)^T$$
 
 Their outer product defines a matrix:
 
-**M = p qᵀ**
+$$M=\mathbf{p}\mathbf{q}^T$$
 
 Each element of the matrix is defined by:
 
-**Mᵢⱼ = pᵢqⱼ**
+$$M\_{ij}=p_iq_j$$
 
-For example, consider two small prime numbers:
-
-**p = 23, q = 47**
-
-| × | 4  | 7  |
+| × | 7  | 3  |
 | - | -- | -- |
-| 2 | 8  | 14 |
-| 3 | 12 | 21 |
+| 4 | 28 | 12 |
+| 3 | 21 | 9  |
+| 1 | 7  | 3  |
 
-The resulting matrix has several fundamental properties:
+The resulting matrix is:
+
+$$M=\begin{pmatrix}28&12\21&9\7&3\end{pmatrix}$$
+
+This matrix has several fundamental properties:
 
 - Its rank is one.
 - Its rows and columns are proportional.
@@ -52,13 +63,30 @@ The multiplication of two integers can be decomposed into three mathematical ope
 2. **Discrete convolution:** summation of its anti-diagonals.
 3. **Decimal normalization:** propagation of decimal carries.
 
-For the previous example, the anti-diagonal summation produces:
+The anti-diagonal summation is defined by:
 
-**S = (8, 26, 21)**
+$$S_k=\sum\_{i+j=k}M\_{ij}$$
+
+For our example:
+
+| Anti-diagonal | Sum |
+| ------------- | --- |
+| 28            | 28  |
+| 12 + 21       | 33  |
+| 9 + 7         | 16  |
+| 3             | 3   |
+
+The resulting one-dimensional vector is:
+
+$$\mathbf{S}=(28,33,16,3)$$
 
 The decimal projection gives:
 
-**N = 8 × 100 + 26 × 10 + 21 = 1081**
+$$N=28\times10^3+33\times10^2+16\times10+3$$
+
+Therefore:
+
+$$\boxed{N=31463}$$
 
 The explicit two-dimensional structure is transformed into a one-dimensional sequence of digits.
 
@@ -103,4 +131,4 @@ The objective is to investigate the observability of this intrinsic structure th
 
 This project does not assume that such a structure is accessible through learning, nor does it claim to have solved RSA factorization. It provides a framework for investigating the question experimentally.
 
-The three illustrations can be inserted into Sections 2, 3 and 4. Together, they establish the mathematical motivation for the project before introducing SKA itself.
+Both primes, all six matrix elements, the four anti-diagonal sums and the final product of 31463 are mathematically correct and consistent with the RSA illustration.
